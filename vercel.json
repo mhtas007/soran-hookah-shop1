@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist/client"
+      }
+    },
+    {
+      "src": "api/render.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "^/$",
+      "destination": "/api/render"
+    },
+    {
+      "source": "^/(?<path>(?!api(?:/|$))(?!.*\\.).*)$",
+      "destination": "/api/render/$path"
+    }
+  ]
+}
